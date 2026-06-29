@@ -12,6 +12,15 @@ The adapter uses only stable surface area:
 
 Both Express 4 (still the most widely deployed) and Express 5 (current) are supported. Express 5 auto-awaits async handlers and forwards rejections to `next(err)`; Express 4 does not. The adapter wraps its own dispatch in a try/catch that forwards to `next(err)` for unexpected failures, so error propagation works identically on both.
 
+## Sibling adapters
+
+Same wire contract, different host — share one `Adapter` instance across any of them:
+
+- [`dynamodb-toolkit-koa`](https://github.com/uhop/dynamodb-toolkit-koa) — Koa 2 / 3 middleware.
+- [`dynamodb-toolkit-fetch`](https://github.com/uhop/dynamodb-toolkit-fetch) — Web Fetch `(Request) => Promise<Response>` for Cloudflare Workers, Deno Deploy, Bun.serve, Hono.
+- [`dynamodb-toolkit-lambda`](https://github.com/uhop/dynamodb-toolkit-lambda) — AWS Lambda (API Gateway v1 / v2, Function URL, ALB).
+- [`dynamodb-toolkit/handler`](https://github.com/uhop/dynamodb-toolkit/wiki/HTTP-handler) — the bundled `node:http` handler in the parent toolkit.
+
 ## Runtimes
 
 The unit test suite runs identically under:
